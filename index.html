@@ -245,7 +245,7 @@ nav button[aria-current="page"]{color:var(--accent);background:var(--soft);box-s
 
       <div class="panel sec s3">
         <div class="step"><span class="no">3</span><h2>Zurrgurt</h2></div>
-        <p class="small muted">STF steht auf dem blauen Etikett, z. B. „S<sub>TF</sub> 350 daN“. Nur mit normaler Handkraft spannen, keine Verlängerung.</p>
+        <p class="small muted">STF steht auf dem blauen Etikett, z. B. „S<sub>TF</sub> 350 daN“. Spannen nur mit normaler Handkraft (50 daN, bei 25-mm-Gurten laut Etikett oft 25 daN), keine Verlängerung. Zum Niederzurren nur Gurte mit STF-Angabe und gleicher Dehnung verwenden.</p>
         <div class="chips" id="stf"><button class="chip" data-v="250">250</button><button class="chip" data-v="300">300</button><button class="chip" data-v="350">350</button><button class="chip" data-v="400">400</button><button class="chip" data-v="500">500</button><button class="chip" data-v="750">750</button></div>
         <label class="field">STF in daN<input type="number" id="stfIn" inputmode="numeric" min="50" step="10" value="350"></label>
         <div id="kBox" style="display:flex;flex-direction:column;gap:8px">
@@ -336,16 +336,18 @@ nav button[aria-current="page"]{color:var(--accent);background:var(--soft);box-s
         <label><input type="checkbox"><span>Schwere Ladung unten, leichte oben. Schwerpunkt möglichst niedrig.</span></label>
         <label><input type="checkbox"><span>Schwerpunkt auf der Längsmittellinie, nicht einseitig links oder rechts.</span></label>
         <label><input type="checkbox"><span>Bei Teilladung: Achslasten trotzdem prüfen. Auch unter dem zulässigen Gesamtgewicht kann eine Achse überladen sein.</span></label>
-        <label><input type="checkbox"><span>Mindestlast auf der Lenkachse eingehalten (Herstellerangabe), sonst schlechtes Lenk- und Bremsverhalten.</span></label>
+        <label><input type="checkbox"><span>Mindestlast auf der Lenkachse eingehalten – je nach Fahrzeugart ca. 20–35 % des Fahrzeuggewichts (Herstellerangabe), sonst schlechtes Lenk- und Bremsverhalten.</span></label>
         <label><input type="checkbox"><span>Beim Teilentladen an die Lastverteilung danach denken: Restladung nach vorn umsetzen, wenn nötig.</span></label>
       </div></div>
       <div class="panel"><h2>Beim Zurren</h2><div class="cl" data-cl="b">
         <label><input type="checkbox"><span>Ladefläche besenrein und trocken, frei von Eis, Schnee, Öl.</span></label>
-        <label><input type="checkbox"><span>Gurte geprüft: Etikett lesbar, keine Schnitte, Nähte heil, Ratsche in Ordnung.</span></label>
+        <label><input type="checkbox"><span>Gurte geprüft: Etikett lesbar, Gurtband nicht mehr als 10 % eingeschnitten oder abgerieben, Nähte heil, keine Hitze- oder Chemikalienschäden, Ratsche und Haken nicht verformt.</span></label>
+        <label><input type="checkbox"><span>Zurrmittel in den letzten 12 Monaten von einer befähigten Person geprüft.</span></label>
+        <label><input type="checkbox"><span>Nur Gurte mit STF-Angabe und gleicher Dehnung gemeinsam einsetzen; Anschlagmittel nur mit LC = WLL.</span></label>
         <label><input type="checkbox"><span>Mindestens zwei Gurte je Ladeeinheit oder Reihe, damit sich nichts verdreht.</span></label>
         <label><input type="checkbox"><span>Kantenschutz an scharfen Kanten, damit Gurt und Ladung heil bleiben und die Vorspannung auf beide Seiten wirkt.</span></label>
         <label><input type="checkbox"><span>Gurte nicht verdreht, nicht geknotet, Ratsche nicht auf der Kante.</span></label>
-        <label><input type="checkbox"><span>Nur mit normaler Handkraft gespannt, keine Verlängerung an der Ratsche.</span></label>
+        <label><input type="checkbox"><span>Nur mit normaler Handkraft gespannt, keine Verlängerung an der Ratsche. Mindestens 2¼ Wicklungen auf der Wickelwelle.</span></label>
         <label><input type="checkbox"><span>Zurrwinkel möglichst steil, Zurrpunkte nah an der Ladung gewählt.</span></label>
       </div></div>
       <div class="panel"><h2>Vor der Abfahrt und unterwegs</h2><div class="cl" data-cl="c">
@@ -371,7 +373,7 @@ nav button[aria-current="page"]{color:var(--accent);background:var(--soft);box-s
   <p class="mail"><a href="mailto:David.Buenger@mail.de">David.Buenger@mail.de</a><button class="btn sm" id="copyMail">Kopieren</button></p>
   <h2 id="infoTitle">Niederzurr-Rechner</h2>
   <p>Berechnung der Zurrgurte beim Niederzurren wahlweise nach VDI 2700 Blatt 2 oder DIN EN 12195-1. Entwickelt von David Bünger, Dozent für Verkehrs- und Fahrpersonalrecht.</p>
-  <p class="small muted">Version 1.5. Hilfsmittel ohne Gewähr. Die Verantwortung für eine ausreichende Ladungssicherung bleibt bei Verlader, Fahrer und Halter. Kippen wird nur als Gefahr erkannt, nicht berechnet. Der Rechner gilt für standfeste Ladung auf ebener Ladefläche.</p>
+  <p class="small muted">Version 1.6. Abgeglichen mit VDI 2700 (2004) und VDI 2700 Blatt 3.1 (2023). Hilfsmittel ohne Gewähr. Die Verantwortung für eine ausreichende Ladungssicherung bleibt bei Verlader, Fahrer und Halter. Kippen wird nur als Gefahr erkannt, nicht berechnet. Der Rechner gilt für standfeste Ladung auf ebener Ladefläche.</p>
   <p style="font-weight:600">© <span class="year">2026</span> David Bünger. Alle Rechte vorbehalten.</p>
   <div style="display:flex;justify-content:flex-end"><button class="btn primary" id="infoClose">Schließen</button></div>
 </div></div>
@@ -561,8 +563,9 @@ function calc(){
   if(minApplied)N("tip","Rechnerisch reicht die Reibung fast allein. Trotzdem immer mindestens zwei Gurte, damit sich die Ladung nicht verdreht oder wandert.");
   // Kippen
   const H=+S.H||0,B=+S.B||0,L=+S.L||0;
-  if(H&&B&&H/B>1/0.6)N("bad",`Kippgefahr zur Seite: Die Ladung ist ${nf(H/B,1)}-mal so hoch wie breit. Niederzurren gegen Rutschen reicht nicht. Zusätzlich gegen Kippen sichern, zum Beispiel formschlüssig oder durch Zusammenfassen mit anderer Ladung.`);
-  else if(H&&B&&H/B>1/0.6*0.85)N("warn","Die Ladung ist zur Seite fast kippgefährdet. Sorgfältig prüfen, ob der Schwerpunkt wirklich mittig liegt.");
+  const cy=S.method==="vdi"?0.7:0.6; // VDI 2700: 0,5 g + 0,2 g Wankfaktor; DIN EN 12195-1: 0,6 g gegen Kippen
+  if(H&&B&&H/B>1/cy)N("bad",`Kippgefahr zur Seite: Die Ladung ist ${nf(H/B,1)}-mal so hoch wie breit (Grenze ${nf(1/cy,2)}${S.method==="vdi"?", mit Wankfaktor 0,2 nach VDI 2700":""}). Niederzurren gegen Rutschen reicht nicht. Zusätzlich gegen Kippen sichern, zum Beispiel formschlüssig oder durch Zusammenfassen mit anderer Ladung.`);
+  else if(H&&B&&H/B>1/cy*0.85)N("warn","Die Ladung ist zur Seite fast kippgefährdet. Sorgfältig prüfen, ob der Schwerpunkt wirklich mittig liegt.");
   if(H&&L&&H/L>1/0.8&&!fwdBlocked)N("bad",`Kippgefahr nach vorne: Höhe zu Länge ${nf(H/L,1)}. Ladung nach vorne formschlüssig sichern.`);
   if(valid&&mu>=0.5&&mu<0.8)N("tip","Nach vorne trägt die Reibung schon viel. Steht die Ladung an der Stirnwand, reichen oft wenige Gurte.");
   // Kantenschutz / Nachspannen
